@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Pengumuman Hasil TKA SDN CENGGINI 02</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background:linear-gradient(135deg,#1e3c72,#2a5298);
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:20px;
+    }
+
+    .container{
+      width:100%;
+      max-width:800px;
+    }
+
+    .card{
+      background:white;
+      padding:40px;
+      border-radius:20px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    h1{
+      text-align:center;
+      color:#1e3c72;
+      margin-bottom:10px;
+      font-size:32px;
+    }
+
+    h2{
+      text-align:center;
+      color:#666;
+      margin-bottom:30px;
+    }
+
+    .login-box{
+      display:flex;
+      gap:10px;
+      margin-bottom:25px;
+      flex-wrap:wrap;
+    }
+
+    .login-box input{
+      flex:1;
+      padding:15px;
+      border:1px solid #ccc;
+      border-radius:10px;
+      font-size:16px;
+    }
+
+    .login-box button{
+      padding:15px 25px;
+      border:none;
+      border-radius:10px;
+      background:#1e3c72;
+      color:white;
+      font-size:16px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .login-box button:hover{
+      background:#16325f;
+    }
+
+    .result-card{
+      margin-top:20px;
+      background:#f5f7fb;
+      border-radius:15px;
+      padding:25px;
+      animation:fade 0.5s;
+    }
+
+    @keyframes fade{
+      from{
+        opacity:0;
+        transform:translateY(10px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    .result-card h3{
+      text-align:center;
+      color:#1e3c72;
+      margin-bottom:25px;
+      font-size:26px;
+    }
+
+    .data{
+      margin-bottom:15px;
+      font-size:17px;
+      line-height:1.6;
+    }
+
+    .nilai{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:20px;
+      margin-top:25px;
+    }
+
+    .nilai-box{
+      background:white;
+      border-radius:15px;
+      padding:25px;
+      text-align:center;
+      box-shadow:0 4px 10px rgba(0,0,0,0.08);
+    }
+
+    .nilai-box h4{
+      color:#444;
+      margin-bottom:10px;
+      font-size:18px;
+    }
+
+    .nilai-box p{
+      font-size:36px;
+      font-weight:bold;
+      color:#1e3c72;
+    }
+
+    .error{
+      margin-top:20px;
+      text-align:center;
+      color:red;
+      font-weight:bold;
+      font-size:18px;
+    }
+
+    .footer{
+      margin-top:30px;
+      text-align:center;
+      color:#777;
+      font-size:14px;
+    }
+
+    @media(max-width:600px){
+
+      .nilai{
+        grid-template-columns:1fr;
+      }
+
+      .login-box{
+        flex-direction:column;
+      }
+
+      .login-box button{
+        width:100%;
+      }
+
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <div class="card">
+
+      <h1>Pengumuman Hasil TKA</h1>
+      <h2>SDN CENGGINI 02</h2>
+
+      <div class="login-box">
+
+        <input 
+          type="text" 
+          id="nisn" 
+          placeholder="Masukkan NISN Siswa"
+        >
+
+        <button onclick="login()">
+          Login / Cek Hasil
+        </button>
+
+      </div>
+
+      <div id="result"></div>
+
+      <div class="footer">
+        Tes Kemampuan Akademik SD/MI Tahun 2026
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    // DATABASE SISWA
+    const siswa = [
+
+      {
+        nisn: "3146525710",
+        nama: "MUHAMAD ROIHAN MAULIDA",
+        peserta: "T1-26-03-35-0073-0001-8",
+        ttl: "Tegal, 7 Januari 2014",
+        matematika: "40.00",
+        indonesia: "73.33"
+      },
+
+      {
+        nisn: "0146637439",
+        nama: "M. KHAFID ALIFAUZI",
+        peserta: "T1-26-03-35-0073-0002-7",
+        ttl: "Tegal, 20 Juli 2014",
+        matematika: "53.33",
+        indonesia: "70.00"
+      },
+
+      {
+        nisn: "3142939858",
+        nama: "HANIA SYAKIRA",
+        peserta: "T1-26-03-35-0073-0003-6",
+        ttl: "Tegal, 26 April 2014",
+        matematika: "26.67",
+        indonesia: "70.00"
+      },
+
+      {
+        nisn: "0131884294",
+        nama: "DAFI NABIL MUSYAFA",
+        peserta: "T1-26-03-35-0073-0004-5",
+        ttl: "Tegal, 28 Juli 2013",
+        matematika: "46.67",
+        indonesia: "53.33"
+      },
+
+      {
+        nisn: "3133944890",
+        nama: "SITI MUJILAH",
+        peserta: "T1-26-03-35-0073-0005-4",
+        ttl: "Tegal, 14 September 2013",
+        matematika: "50.00",
+        indonesia: "50.00"
+      }
+
+    ];
+
+    // LOGIN CEK HASIL
+    function login(){
+
+      const nisnInput = document.getElementById("nisn").value.trim();
+
+      const result = document.getElementById("result");
+
+      // cari siswa berdasarkan nisn
+      const data = siswa.find(
+        s => s.nisn === nisnInput
+      );
+
+      // jika ditemukan
+      if(data){
+
+        result.innerHTML = `
+
+          <div class="result-card">
+
+            <h3>Hasil Tes Kemampuan Akademik</h3>
+
+            <div class="data">
+              <b>Nama:</b> ${data.nama}
+            </div>
+
+            <div class="data">
+              <b>NISN:</b> ${data.nisn}
+            </div>
+
+            <div class="data">
+              <b>Nomor Peserta:</b> ${data.peserta}
+            </div>
+
+            <div class="data">
+              <b>Tempat, Tanggal Lahir:</b> ${data.ttl}
+            </div>
+
+            <div class="nilai">
+
+              <div class="nilai-box">
+
+                <h4>Nilai Matematika</h4>
+
+                <p>${data.matematika}</p>
+
+              </div>
+
+              <div class="nilai-box">
+
+                <h4>Nilai Bahasa Indonesia</h4>
+
+                <p>${data.indonesia}</p>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        `;
+
+      }
+
+      // jika tidak ditemukan
+      else{
+
+        result.innerHTML = `
+
+          <div class="error">
+
+            NISN tidak ditemukan!<br>
+            Silakan periksa kembali.
+
+          </div>
+
+        `;
+
+      }
+
+    }
+
+    // ENTER KEYBOARD
+    document
+      .getElementById("nisn")
+      .addEventListener("keypress", function(e){
+
+        if(e.key === "Enter"){
+          login();
+        }
+
+      });
+
+  </script>
+
+</body>
+</html>
